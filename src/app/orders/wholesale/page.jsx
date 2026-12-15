@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { RefreshCcw,ArrowUp,ArrowDown} from "lucide-react";
 import ordersData from "../../Data/Order.json";
+import "./wholesale.css";
 
 const tabs=[
     "All",
@@ -55,9 +56,9 @@ export default function WholesaleOrdersPage() {
  
 
   return (
-    <main className="report-page">
+    <main className="report-page wholesale-orders">
       <h1>Wholesale Orders</h1>
-      <div className="page- hearder">
+      <div className="page-header">
         <button className="Dashboard">Dealing DashBoard</button>
         <button className="Allocation">Realised Order Allocation</button>
         <button> <Link href="/orders/wholesale/create" className="Create Orders">

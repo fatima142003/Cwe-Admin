@@ -5,6 +5,7 @@ const nextConfig = {
     agentFeedback: true,
   },
   reactCompiler: true,
+ 
 };
 
 export default nextConfig;
