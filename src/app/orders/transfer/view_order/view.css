@@ -1,0 +1,661 @@
+.view-order-page {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 28px;
+  color: #242936;
+}
+
+.view-order-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.view-order-header h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.view-order-status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e8f6ee;
+  color: #257447;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.view-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.view-order-actions button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #921b55;
+  border-radius: 6px;
+  background: #fff;
+  color: #921b55;
+  font: inherit;
+  cursor: pointer;
+}
+
+.order-info-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.order-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid #dce1e9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.order-info-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 12px;
+  border-right: 1px solid #e3e7ed;
+}
+
+.order-info-item:last-child {
+  border-right: 0;
+}
+
+.order-info-item > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #626b7c;
+  font-size: 12px;
+}
+
+.order-info-item h2,
+.order-info-item strong {
+  margin: 0;
+  color: #242936;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.view-order-page > section {
+  margin-top: 14px;
+}
+
+.We.buy.Card,
+.Collection.Card.Content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid #dce1e9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.We.buy.Card > div,
+.Collection.Card.Content > div {
+  display: flex;
+  min-width: 130px;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.We.buy.Card span,
+.Collection.Card.Content span,
+.We.buy.Card small,
+.Collection.Card.Content small {
+  color: #626b7c;
+  font-size: 12px;
+}
+
+.We.buy.Card strong,
+.Collection.Card.Content strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.Fx.title.Dark,
+.Collection.card-heading {
+  min-width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e3e7ed;
+}
+
+.Settlement.vault {
+  margin-top: 10px;
+  padding: 12px 15px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  background: #f7f8fa;
+  font-size: 13px;
+}
+
+.Notes-Card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  border: 1px solid #dce1e9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.Notes-Card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.Notes-Card textarea {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #d5dce5;
+  border-radius: 6px;
+  color: #242936;
+  font: inherit;
+}
+
+.vault-order-lifecycle > h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.vault-order-lifecycle-card {
+  padding: 16px;
+  border: 1px solid #dce1e9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.vault-order-lifecycle-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3e7ed;
+}
+
+.vault-order-lifecycle-card > header h3,
+.vault-order-lifecycle-card > header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.vault-order-lifecycle-card > header p {
+  color: #921b55;
+  font-weight: 650;
+}
+
+.vault-order-lifecycle-card > ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vault-order-lifecycle-card > ol::before {
+  position: absolute;
+  top: 11px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  background: #cbd2dc;
+  content: "";
+}
+
+.vault-order-lifecycle-card li {
+  position: relative;
+  min-width: 0;
+  padding-top: 32px;
+}
+
+.vault-order-lifecycle-card li::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 8px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #9da7b5;
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  content: "";
+}
+
+.vault-order-lifecycle-card li.is-complete::before {
+  border-color: #27874d;
+  background: #27874d;
+  content: "✓";
+  font-size: 12px;
+}
+
+.vault-order-lifecycle-card li h4 {
+  min-height: 36px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.vault-order-lifecycle-card li p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.vault-order-lifecycle-card li small {
+  color: #626b7c;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .view-order-page {
+    padding: 16px;
+  }
+
+  .order-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vault-order-lifecycle-card > ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vault-order-lifecycle-card > ol::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-info,
+  .vault-order-lifecycle-card > ol {
+    grid-template-columns: 1fr;
+  }
+
+  .order-info-item {
+    padding: 0 0 10px;
+    border-right: 0;
+    border-bottom: 1px solid #e3e7ed;
+  }
+
+  .order-info-item:last-child {
+    border-bottom: 0;
+  }
+}
+
+.fx-route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.fx-route-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce1e9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.fx-route-card > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 8px 14px;
+  background: #202331;
+  color: #fff;
+  font-size: 12px;
+}
+
+.fx-route-card > header span {
+  color: #d4d7df;
+}
+
+.fx-route-card > header b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.fx-route-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 14px;
+}
+
+.fx-route-flow > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fx-route-flow > div > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #626b7c;
+  font-size: 11px;
+}
+
+.fx-route-flow > div > strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.fx-route-flow > div > small {
+  color: #626b7c;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.fx-route-flow > svg {
+  margin-top: 7px;
+  color: #626b7c;
+}
+
+.vault-order-lifecycle-card + .vault-order-lifecycle-card {
+  margin-top: 12px;
+}
+
+.vault-order-lifecycle-card > header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.vault-order-lifecycle-card > header > div span {
+  color: #626b7c;
+  font-size: 12px;
+}
+
+.vault-order-lifecycle-card > header > p {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid #dce1e9;
+  border-radius: 999px;
+  background: #fff;
+  color: #851b50;
+  font-size: 12px;
+}
+
+.vault-order-lifecycle-card > ol::before {
+  background: repeating-linear-gradient(to right, #b9bec8 0 5px, transparent 5px 9px);
+}
+
+.vault-order-lifecycle-card.is-completed > ol::before {
+  background: #27874d;
+}
+
+.vault-order-lifecycle-card li {
+  padding: 29px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.vault-order-lifecycle-card li h4 {
+  min-height: 30px;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.vault-order-lifecycle-card li.is-pending::before {
+  color: #737c8b;
+  content: counter(lifecycle-step);
+}
+
+.vault-order-lifecycle-card > ol {
+  counter-reset: lifecycle-step;
+}
+
+.vault-order-lifecycle-card li {
+  counter-increment: lifecycle-step;
+}
+
+.vault-order-lifecycle-card li.is-complete::before {
+  content: "✓";
+}
+
+.vault-lifecycle-detail {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #cbd8ec;
+  border-radius: 8px;
+  background: #eaf1fc;
+}
+
+.vault-lifecycle-detail strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.vault-lifecycle-detail small {
+  color: #626b7c;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.vault-order-lifecycle-card li:nth-child(2) .vault-lifecycle-detail {
+  border-color: #a8dce1;
+  background: #e4f5f5;
+}
+
+.vault-order-lifecycle-card li:nth-child(3) .vault-lifecycle-detail {
+  border-color: #d6c4ef;
+  background: #f2ebfa;
+}
+
+.vault-order-lifecycle-card li:nth-child(4) .vault-lifecycle-detail {
+  border-color: #cbd2dc;
+  background: #f0f2f5;
+}
+
+@media (max-width: 900px) {
+  .fx-route-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .fx-route-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fx-route-flow > svg {
+    display: none;
+  }
+}
+
+/* Match the compact order detail and lifecycle cards in the reference. */
+.view-order-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px clamp(16px, 2vw, 32px);
+  background: #f4f5f7;
+}
+
+.view-order-header {
+  margin-bottom: 14px;
+}
+
+.view-order-header h3 {
+  font-size: 18px;
+}
+
+.order-info {
+  gap: 0;
+  padding: 14px;
+}
+
+.order-info-item {
+  padding: 0 14px;
+}
+
+.order-info-item h2 {
+  color: #851b50;
+  font-size: 20px;
+}
+
+.We.buy.Card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0 12px;
+  overflow: hidden;
+  padding: 0 14px 14px;
+}
+
+.We.buy.Card > .Fx.title.Dark {
+  min-width: 0;
+  grid-column: 1 / -1;
+  margin: 0 -14px;
+  padding: 11px 14px;
+  border: 0;
+  background: #202331;
+  color: #fff;
+  font-size: 12px;
+}
+
+.We.buy.Card > .Fx.title.Dark:nth-of-type(5) {
+  margin-top: 14px;
+  border-radius: 0;
+}
+
+.We.buy.Card > b {
+  align-self: center;
+  color: #586174;
+}
+
+.We.buy.Card > div:not(.Fx.title.Dark) {
+  min-width: 0;
+  padding-top: 13px;
+}
+
+.We.buy.Card > div:not(.Fx.title.Dark) > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.Collection.card-heading {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #851b50;
+  border-radius: 9px 9px 0 0;
+  background: #851b50;
+  color: #fff;
+}
+
+.Collection.Card.Content {
+  border-radius: 0 0 9px 9px;
+}
+
+.vault-order-lifecycle-card {
+  padding: 14px;
+}
+
+.vault-order-lifecycle-card > header {
+  padding-bottom: 10px;
+  border-bottom: 0;
+}
+
+.vault-order-lifecycle-card > ol {
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.vault-order-lifecycle-card > ol::before {
+  top: 12px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  background: repeating-linear-gradient(to right, #b9bec8 0 5px, transparent 5px 9px);
+}
+
+.vault-order-lifecycle-card li {
+  padding: 31px 10px 12px;
+  border: 1px dashed #c7ccd5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.vault-order-lifecycle-card li::before {
+  top: -1px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translateX(-50%);
+}
+
+.vault-order-lifecycle-card li.is-complete {
+  border-style: solid;
+  border-color: #dfc4d2;
+  background: #fbf7f9;
+}
+
+.vault-order-lifecycle-card li.is-complete h4 {
+  color: #851b50;
+}
+
+.vault-order-lifecycle-card li h4 {
+  min-height: 32px;
+  margin-bottom: 7px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .order-info-item {
+    padding: 0 8px;
+  }
+
+  .We.buy.Card {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .We.buy.Card > b:nth-of-type(2n) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .We.buy.Card {
+    grid-template-columns: 1fr;
+  }
+
+  .We.buy.Card > b {
+    display: none;
+  }
+
+  .view-order-header {
+    flex-wrap: wrap;
+  }
+}

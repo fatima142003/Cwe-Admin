@@ -16,7 +16,6 @@ const tabs=[
 ];
 
 
-
 export default function WholesaleOrdersPage() {
     const [activeTab, setActiveTab] = useState("All");
     const [search, setSearch] = useState("");

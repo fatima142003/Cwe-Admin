@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 import {
   X,
   Plus,
@@ -52,6 +53,14 @@ export default function CreateOrder() {
   });
 
   const [showAnalysis, setShowAnalysis] = useState(false);
+  
+  const{
+    required,
+    
+
+  }=useForm();
+
+
 
   // Update currency line
 

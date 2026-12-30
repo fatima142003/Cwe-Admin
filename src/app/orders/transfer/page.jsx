@@ -200,7 +200,17 @@ const handleStatusChange = (id, newStatus) => {
 
                   {/* Action */}
                   <td className="action-cell">
-                   <button>...</button>
+                   <button
+                     type="button"
+                     aria-label={`View order ${order.orderNo}`}
+                     onClick={() =>
+                       router.push(
+                         `/orders/transfer/view_order?orderNo=${encodeURIComponent(order.orderNo)}`
+                       )
+                     }
+                   >
+                     ...
+                   </button>
                   </td>
 
                   <td>{new Date(order.date).toLocaleDateString("en-AU")}</td>
