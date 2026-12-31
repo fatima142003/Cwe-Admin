@@ -97,7 +97,7 @@ const handleStatusChange = (id, newStatus) => {
 
 
   return (
-    <main className="report-page">
+    <main className="report-page transfer-orders">
       <div className="Page-header">
           <h3>Transfer Order</h3>
           <button type="button" onClick={() => router.push("/orders/transfer/newTransfer")}>
@@ -105,7 +105,7 @@ const handleStatusChange = (id, newStatus) => {
             New Transfer</button>
       </div>
 
-      <section className="Filter Section">
+      <section className="Filter Section transfer-filters">
         <input
           type="text"
         placeholder="Search Order Number"
@@ -113,11 +113,8 @@ const handleStatusChange = (id, newStatus) => {
           onChange={(e) => setSearch(e.target.value)}
         >
         </input>
-      </section>
-     
 
-     
-      <input type="date" className="date-input" />
+      <input type="date" className="date-input" aria-label="Filter by date" />
 
               <select
           value={type}
@@ -178,6 +175,7 @@ const handleStatusChange = (id, newStatus) => {
             
           Clear Filters
         </button>
+      </section>
          
          <div className="Transfer-order Table">
           <table>

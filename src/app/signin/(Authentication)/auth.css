@@ -1,0 +1,114 @@
+.auth-page {
+  display: flex;
+  width: min(calc(100% - 40px), 460px);
+  min-height: min(680px, calc(100vh - 48px));
+  flex-direction: column;
+  justify-content: center;
+  margin: 24px auto;
+  padding: 34px;
+  border: 1px solid var(--cwe-border);
+  border-radius: 14px;
+  background: var(--cwe-surface);
+  box-shadow: 0 18px 48px rgb(31 41 55 / 9%);
+}
+
+.auth-page h1 {
+  margin: 0 0 24px;
+  color: var(--cwe-ink);
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+
+.auth-page form,
+.auth-page form > div {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-page form {
+  gap: 17px;
+}
+
+.auth-page label {
+  color: #344256;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.auth-page input {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--cwe-ink);
+  font: inherit;
+}
+
+.auth-page input:focus-visible {
+  border-color: var(--cwe-primary);
+  outline: 3px solid var(--cwe-focus);
+}
+
+.auth-page input[aria-invalid="true"] {
+  border-color: #c2414b;
+}
+
+.auth-page form p[role="alert"] {
+  margin: 0;
+  color: #b42332;
+  font-size: 12px;
+}
+
+.auth-page > p[role="status"] {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #ead5df;
+  border-radius: 7px;
+  background: var(--cwe-primary-soft);
+  color: var(--cwe-primary);
+  font-size: 13px;
+}
+
+.auth-page button[type="submit"] {
+  min-height: 43px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--cwe-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.auth-page button[type="submit"]:hover:not(:disabled) {
+  background: var(--cwe-primary-hover);
+}
+
+.auth-page button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-page > p:last-child {
+  margin: 18px 0 0;
+  color: var(--cwe-muted);
+  font-size: 13px;
+}
+
+.auth-page a {
+  color: var(--cwe-primary);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    width: min(calc(100% - 28px), 460px);
+    min-height: auto;
+    margin: 14px auto;
+    padding: 24px 20px;
+  }
+}

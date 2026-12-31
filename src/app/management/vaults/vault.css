@@ -1,0 +1,309 @@
+.vault-page {
+  min-width: 0;
+  padding: 24px;
+  color: #172033;
+}
+
+.vault-header,
+.form-heading,
+.stock-management-header,
+.audit-tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vault-header h2,
+.vault-page h3 {
+  margin: 0;
+  color: #172033;
+}
+
+.vault-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+  padding-bottom: 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid #dce3ed;
+}
+
+.vault-tabs button,
+.new-vault-btn,
+.save-btn,
+.cancel-btn,
+.clear-filter {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d7dfeb;
+  border-radius: 7px;
+  background: #fff;
+  color: #263449;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vault-tabs button.active-tab,
+.new-vault-btn,
+.save-btn {
+  border-color: var(--cwe-primary);
+  background: var(--cwe-primary);
+  color: #fff;
+}
+
+.vault-tabs button:hover,
+.clear-filter:hover,
+.cancel-btn:hover {
+  background: #edf4fb;
+}
+
+.new-vault-btn:hover,
+.save-btn:hover,
+.vault-tabs button.active-tab:hover {
+  background: var(--cwe-primary-hover);
+}
+
+.vault-form-container,
+.vault-table-container,
+.stock-management-tab,
+.audit-logs-tab {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cwe-border);
+  border-radius: 10px;
+  background: var(--cwe-surface);
+  box-shadow: var(--cwe-shadow);
+}
+
+.vault-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.vault-group {
+  display: grid;
+  gap: 6px;
+}
+
+.vault-group label,
+.Filter-tab label {
+  color: #42516a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vault-group input,
+.vault-group select,
+.stock-managment-tab-selection select,
+.Filter-tab input {
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+}
+
+.vault-group input:focus,
+.vault-group select:focus,
+.stock-managment-tab-selection select:focus,
+.Filter-tab input:focus {
+  border-color: var(--cwe-primary);
+  outline: 3px solid var(--cwe-focus);
+}
+
+.vault-group small {
+  color: #b42318;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.table-scroll,
+.Current-stock-Level,
+.audit-log-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e0e6ef;
+  border-radius: 8px;
+}
+
+.vault-table,
+.Current-stock-Level table,
+.audit-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.vault-table {
+  min-width: 900px;
+}
+
+.Current-stock-Level table {
+  min-width: 980px;
+}
+
+.audit-log-table {
+  min-width: 760px;
+}
+
+.vault-table th,
+.Current-stock-Level th,
+.audit-log-table th {
+  padding: 12px 14px;
+  background: var(--cwe-table-head);
+  color: #334a63;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vault-table td,
+.Current-stock-Level td,
+.audit-log-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--cwe-table-line);
+  color: #344256;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.vault-table tbody tr:hover,
+.Current-stock-Level tbody tr:hover,
+.audit-log-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.vault-code {
+  display: block;
+  margin-top: 3px;
+  color: #718198;
+  font-size: 11px;
+}
+
+.storage-list {
+  display: grid;
+  gap: 4px;
+}
+
+.default-badge,
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e7f5ef;
+  color: #24734c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.stock-management-header,
+.audit-tab-header {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.stock-management-header p,
+.audit-tab-header p {
+  margin: 0;
+  color: #6b778b;
+  font-size: 13px;
+}
+
+.stock-managment-tab-selection {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.Current-stock-Level h3 {
+  padding: 16px 14px 0;
+  font-size: 16px;
+}
+
+.Current-stock-Level > p {
+  margin: 5px 14px 14px;
+  color: #718198;
+  font-size: 12px;
+}
+
+.Filter-tab {
+  display: grid;
+  grid-template-columns: auto auto minmax(140px, 1fr) minmax(140px, 1fr) minmax(200px, 1.5fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #e0e6ef;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.Filter-tab h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #334a63;
+  font-size: 14px;
+}
+
+.Filter-tab label {
+  align-self: center;
+}
+
+.audit-log-table-wrapper {
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .vault-page {
+    padding: 16px;
+  }
+
+  .vault-form-grid,
+  .stock-managment-tab-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-form-container,
+  .vault-table-container,
+  .stock-management-tab,
+  .audit-logs-tab {
+    padding: 14px;
+  }
+
+  .Filter-tab {
+    grid-template-columns: 1fr;
+  }
+
+  .Filter-tab h4 {
+    grid-column: auto;
+  }
+}

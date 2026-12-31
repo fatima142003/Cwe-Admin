@@ -1,207 +1,188 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Banknote,
+  CalendarDays,
+  Info,
+  MapPin,
+  PackageCheck,
+  Printer,
+  ShieldCheck,
+  Truck,
+  UserRound,
+  WalletCards,
+} from "lucide-react";
 import transferData from "../../../Data/transfer.json";
 import Orders from "../../../Data/Order.json";
-import { User, Banknote, CalendarCheck, ArrowRight, Truck,MapPin,PackageCheck} from "lucide-react";
 import "./view.css";
-import { useRouter, useSearchParams } from "next/navigation";
 
-
-export default function ViewOrder(){
-    return <Suspense fallback={<main className="view-order-page">Loading order…</main>}><ViewOrderContent /></Suspense>;
+export default function ViewOrder() {
+  return (
+    <Suspense fallback={<main className="view-order-page">Loading order…</main>}>
+      <ViewOrderContent />
+    </Suspense>
+  );
 }
 
-function ViewOrderContent(){
-    const searchParams = useSearchParams();
-    const orderNo = searchParams.get("orderNo");
-    const order = transferData.find((item) => item.orderNo === orderNo) ?? transferData[0];
-    const [note, setNote] = useState(order.notes ?? "");
-    const isCompleted = order.status.toUpperCase() === "COMPLETED";
-    const lifecycle = [
-        { title: "Order received", location: order.from, detail: "Transfer created at source vault" },
-        { title: "Packed for dispatch", location: order.from, detail: "Prepared for dispatch" },
-        { title: "In transit", location: "Carrier not assigned", detail: "Transfer leaves the source vault" },
-        { title: "Delivered", location: order.to, detail: "Received at destination vault" },
-    ];
-    const receiptLifecycle = [
-        { title: "Awaiting receipt", location: order.to, detail: "Transfer expected at destination" },
-        { title: "Received at vault", location: order.to, detail: "Transfer arrived at destination" },
-        { title: "Being checked", location: order.to, detail: "Contents checked at destination" },
-        { title: "Completed", location: order.to, detail: "Vault transfer completed" },
-    ];
-    const router=useRouter();
+function ViewOrderContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const orderNo = searchParams.get("orderNo");
+  const order = transferData.find((item) => item.orderNo === orderNo) ?? transferData[0];
+  const [note, setNote] = useState(order.notes ?? "");
+  const isCompleted = order.status.toUpperCase() === "COMPLETED";
+  const orderSummary = Orders[0];
+  const orderDate = new Date(order.date).toLocaleString("en-AU", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-    return(
-        <main className="view-order-page">
-            <div className="view-order-header">
-                <h3>Order {order.orderNo}</h3>
-                <span className="view-order-status">{order.status}</span>
-            </div>
+  const renderRouteNode = (icon, label, title, detail, tone = "blue", extra) => {
+    const Icon = icon;
+    return (
+      <div className="transfer-route-node">
+        <span className="transfer-route-label"><Icon className={`route-icon tone-${tone}`} size={16} strokeWidth={1.9} aria-hidden="true" />{label}</span>
+        <strong>{title}</strong>
+        {detail && <small>{detail}</small>}
+        {extra && <small>{extra}</small>}
+      </div>
+    );
+  };
 
-            <div className="view-order-actions">
-                <button type="button"
-                 onClick={() => router.push(`/orders/transfer/printPickup?orderNo=${encodeURIComponent(order.orderNo)}`)}>Print PickUp</button>
-                <button type="button">Print Delivery</button>
-                <button type="button" onClick={() => router.push(`/orders/transfer/view_order/order-info?orderNo=${encodeURIComponent(order.orderNo)}`)}>Order Info</button>
-            </div>
-            <h4 className="order-info-title">Order Info</h4>
+  return (
+    <main className="view-order-page">
+      <header className="view-order-topbar">
+        <div className="view-order-heading">
+          <button className="view-order-back" type="button" onClick={() => router.push("/orders/transfer")}>
+            <ArrowLeft size={16} /> Back
+          </button>
+          <h1>Order #{order.orderNo}</h1>
+          <span className={`view-order-status ${isCompleted ? "is-completed" : "is-pending"}`}>
+            {isCompleted ? <ShieldCheck size={14} /> : <Info size={14} />}
+            {order.status}
+          </span>
+        </div>
+        <div className="view-order-actions">
+          <button className="action-pickup" type="button" onClick={() => router.push(`/orders/transfer/printPickup?orderNo=${encodeURIComponent(order.orderNo)}`)}>
+            <Printer size={15} /> Print PickUp
+          </button>
+          <button className="action-delivery" type="button">
+            <Truck size={15} /> Print Delivery
+          </button>
+          <button className="action-info" type="button" onClick={() => window.location.assign(`/orders/transfer/view_order/order-info?orderNo=${encodeURIComponent(order.orderNo)}`)}>
+            <Info size={15} /> Order Info
+          </button>
+        </div>
+      </header>
 
-        <section className="order-info">
-            <div className="order-info-item">
-                <span>Cash Collected</span>
-                <h2>{Orders[0].amount}</h2>
-            </div>
-            <div className="order-info-item">
-                <span><User size={18}/>Customer</span>
-                <strong>{order.from}</strong>
-                <span> Branch 1</span>
-            </div>
-            <div className="order-info-item">
-                <span><Banknote size={18}/>Payment Type</span>
-                <h2>{Orders[0].payment}</h2>
-            </div>
-            <div className="order-info-item">
-                <span><CalendarCheck size={18}/>Order Date</span>
-                <span>{Orders[0].date}</span>
-            </div>
-        </section>
-        <section className="fx-route-grid">
-            <article className="fx-route-card">
-                <header>
-                    <strong>We buy FX</strong>
-                    <span>Comes to us</span>
-                    <b>USD 100.00</b>
-                </header>
-                <div className="fx-route-flow">
-                    <div>
-                        <span><User size={18}/>From buy customer</span>
-                        <strong>{Orders[0].customer}</strong>
-                        <small>Branch 1</small>
-                    </div>
-                    <ArrowRight size={18}/>
-                    <div>
-                        <span><Truck size={18}/>Carried by</span>
-                        <strong>Not assigned</strong>
-                        <small>Authorized</small>
-                    </div>
-                    <ArrowRight size={18}/>
-                    <div>
-                        <span><Banknote size={18}/>To buy vault</span>
-                        <strong>TMEX</strong>
-                        <small>{Orders[0].vault}</small>
-                    </div>
-                </div>
-            </article>
-
-            <article className="fx-route-card">
-                <header>
-                    <strong>We sell FX</strong>
-                    <span>Goes to customer</span>
-                    <b>EUR 100.00</b>
-                </header>
-                <div className="fx-route-flow">
-                    <div>
-                        <span><Banknote size={18}/>From sell vault</span>
-                        <strong>TMEX</strong>
-                        <small>{Orders[0].vault}</small>
-                    </div>
-                    <ArrowRight size={18}/>
-                    <div>
-                        <span><Truck size={18}/>Carried by</span>
-                        <strong>Not assigned</strong>
-                        <small>Authorized</small>
-                    </div>
-                    <ArrowRight size={18}/>
-                    <div>
-                        <span><User size={18}/>To sell customer</span>
-                        <strong>{order.from}</strong>
-                        <small>Branch 1</small>
-                    </div>
-                </div>
-            </article>
-        </section>
-      <section>
-        <div className="Collection card-heading">
-            <strong>We Get AUD</strong>
-            <span>Comes Back To Us</span>
-            <b>AUD</b>
-            </div>
-            <div className="Collection Card Content">
-                <div>
-                    <strong><MapPin size={20}/>From AUD Pickup Location</strong>
-                    <span>Branch 1</span>
-                </div>
-                <b><ArrowRight size={25}/></b>
-                <div>
-                    <span><Truck size={20}/>Carried By</span>
-                <strong>Not Assigned</strong>
-                <small>Authorized</small>  
-
-                </div>
-                <b><ArrowRight size={25}/></b>
-
-                <div>
-                     <span><PackageCheck size={20}/>Dropped to storage</span>
-                <strong>{order.from}</strong>
-                <small>Bag<strong>BAG-000123</strong></small>  
-
-                </div>
-                 </div>
-                 <div className="Settlement vault">
-                   ▣ AUD settlement vault &nbsp; <b>TMEX</b>
-                   &nbsp; {order.to}
-
-                 </div>
+      <section className="order-summary-card" aria-labelledby="order-summary-title">
+        <h2 id="order-summary-title" className="sr-only">Order summary</h2>
+        <div className="summary-amount">
+          <span className="summary-icon"><WalletCards size={19} /></span>
+          <div>
+            <span className="summary-label">Cash collected</span>
+            <strong>{orderSummary.amount}</strong>
+          </div>
+        </div>
+        <div className="summary-item">
+          <span className="summary-icon summary-icon-purple"><UserRound size={18} /></span>
+          <div><span className="summary-label">Customer</span><strong>{orderSummary.customer || order.from}</strong><small>{order.from}</small></div>
+        </div>
+        <div className="summary-item">
+          <span className="summary-icon summary-icon-blue"><Banknote size={18} /></span>
+          <div><span className="summary-label">Payment type</span><strong>{orderSummary.payment}</strong></div>
+        </div>
+        <div className="summary-item">
+          <span className="summary-icon summary-icon-slate"><CalendarDays size={18} /></span>
+          <div><span className="summary-label">Order date</span><strong>{orderDate}</strong></div>
+        </div>
       </section>
-        <section className="Notes">
-            <div className="Notes-Card">
-                <h3>Notes</h3>
-                 <textarea
-                 placeholder="This is a Note."
-                 value={note}
-                onChange={(e) => setNote(e.target.value)}
-                  />
 
-            </div>
-        </section>
-        <section className="vault-order-lifecycle">
-            <h2>Vault Order Life Cycle</h2>
-            {[
-                { title: "Vault transfer (Delivery)", steps: lifecycle },
-                { title: "Destination vault receipt", steps: receiptLifecycle },
-            ].map((flow) => (
-                <article
-                    className={`vault-order-lifecycle-card ${isCompleted ? "is-completed" : "is-in-progress"}`}
-                    key={flow.title}
-                >
-                    <header>
-                        <div>
-                            <h3>{flow.title}</h3>
-                            <span>· {order.type}</span>
-                        </div>
-                        <p>{isCompleted ? "4/4 Completed" : "0/4 Pending"}</p>
-                    </header>
-                    <ol>
-                        {flow.steps.map((step, index) => {
-                            const complete = isCompleted;
-                            return (
-                                <li className={complete ? "is-complete" : "is-pending"} key={step.title}>
-                                    <h4>{step.title}</h4>
-                                    <div className="vault-lifecycle-detail">
-                                        <strong>{step.location}</strong>
-                                        <small>{step.detail}</small>
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ol>
-                </article>
-            ))}
-        </section>
-        </main>
-    )
+      <section className="fx-route-grid" aria-label="Foreign exchange routes">
+        <article className="fx-route-card">
+          <header className="route-card-header route-header-dark">
+            <div><strong>We buy FX</strong><span>Comes to us</span></div>
+            <b>USD 100.00</b>
+          </header>
+          <div className="fx-route-flow">
+            {renderRouteNode(UserRound, "From buy customer", orderSummary.customer, "Branch 1", "violet")}
+            <ArrowRight className="route-arrow" size={17} strokeWidth={2} />
+            {renderRouteNode(Truck, "Carried by", "Not assigned", "Authorized", "teal")}
+            <ArrowRight className="route-arrow" size={17} strokeWidth={2} />
+            {renderRouteNode(Banknote, "To buy vault", "TMEX", orderSummary.vault, "blue")}
+          </div>
+        </article>
 
+        <article className="fx-route-card">
+          <header className="route-card-header route-header-dark">
+            <div><strong>We sell FX</strong><span>Goes to customer</span></div>
+            <b>EUR 100.00</b>
+          </header>
+          <div className="fx-route-flow">
+            {renderRouteNode(Banknote, "From sell vault", "TMEX", orderSummary.vault, "blue")}
+            <ArrowRight className="route-arrow" size={17} strokeWidth={2} />
+            {renderRouteNode(Truck, "Carried by", "Not assigned", "Authorized", "teal")}
+            <ArrowRight className="route-arrow" size={17} strokeWidth={2} />
+            {renderRouteNode(UserRound, "To sell customer", order.from, "Branch 1", "violet")}
+          </div>
+        </article>
+      </section>
 
+      <section className="collection-card" aria-label="AUD collection route">
+        <header className="route-card-header route-header-primary">
+          <div><strong>We get AUD</strong><span>Comes back to us</span></div>
+          <b>AUD</b>
+        </header>
+        <div className="collection-route-flow">
+          {renderRouteNode(MapPin, "From AUD pickup location", "Branch 1", undefined, "violet")}
+          <ArrowRight className="route-arrow collection-arrow" size={20} strokeWidth={2} />
+          {renderRouteNode(Truck, "Carried by", "Not assigned", "Authorized", "teal")}
+          <ArrowRight className="route-arrow collection-arrow" size={20} strokeWidth={2} />
+          {renderRouteNode(PackageCheck, "Dropped to storage", order.from, "Bag BAG-000123", "amber")}
+        </div>
+        <div className="settlement-vault">
+          <Banknote size={15} /> <span>AUD settlement vault</span><strong>TMEX</strong><span>{order.to}</span>
+        </div>
+      </section>
 
+      <section className="view-order-notes">
+        <label htmlFor="transfer-order-note">Notes</label>
+        <textarea id="transfer-order-note" placeholder="Add a note to this transfer" value={note} onChange={(event) => setNote(event.target.value)} />
+      </section>
+
+      <section className="vault-order-lifecycle" aria-labelledby="lifecycle-title">
+        <div className="lifecycle-heading-row">
+          <div className="lifecycle-tabs">
+            <h2 id="lifecycle-title"><PackageCheck size={16} /> Life cycle</h2>
+          </div>
+          <span className={`view-order-status ${isCompleted ? "is-completed" : "is-pending"}`}>{order.status}</span>
+        </div>
+        <article className="lifecycle-panel">
+          <header className="lifecycle-panel-header">
+            <div className="lifecycle-panel-title"><h3>{order.type}</h3></div>
+            <time dateTime={order.date}>{orderDate}</time>
+          </header>
+          <ol className={`order-lifecycle-timeline ${isCompleted ? "is-completed" : "is-pending"}`}>
+            <li className="is-done">
+              <span className="order-lifecycle-marker">1</span>
+              <span className="order-lifecycle-label">From</span>
+              <div className="order-lifecycle-detail"><MapPin size={16} /><strong>{order.from}</strong><small>{orderDate}</small></div>
+            </li>
+            <li className={isCompleted ? "is-done" : "is-current"}>
+              <span className="order-lifecycle-marker">2</span>
+              <span className="order-lifecycle-label">To</span>
+              <div className="order-lifecycle-detail"><MapPin size={16} /><strong>{order.to}</strong><small>{order.status}</small></div>
+            </li>
+          </ol>
+        </article>
+      </section>
+    </main>
+  );
 }

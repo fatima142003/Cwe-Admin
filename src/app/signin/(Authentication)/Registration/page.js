@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
+import "../auth.css";
 
 export default function RegistrationPage() {
   const {
@@ -46,7 +47,7 @@ export default function RegistrationPage() {
   };
 
   return (
-    <main className="mx-auto w-full max-w-md p-6">
+    <main className="auth-page registration-page mx-auto w-full max-w-md p-6">
       <h1 className="mb-6 text-2xl font-semibold">Create an account</h1>
       {message && <p role="status" className="mb-4 text-sm">{message}</p>}
 

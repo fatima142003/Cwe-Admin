@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import "../auth.css";
 
 export default function SigninPage() {
   const [message, setMessage] = useState("");
@@ -28,7 +29,7 @@ export default function SigninPage() {
   };
 
   return (
-    <main>
+    <main className="auth-page signin-page">
       <h1>Sign in</h1>
       {message && <p role="status">{message}</p>}
       <form onSubmit={handleSubmit(onSubmit)} noValidate>

@@ -1,0 +1,41 @@
+[
+    {
+        "city":"HeadOffice",
+        "state":"HeadOffice",
+        "code":"HeadOffice",
+        "Country":"Australia",
+        "Type":"Vault",
+        "status":"Active"
+    },
+      {
+        "city":"Melbourne",
+        "state":"Brisbane",
+        "code":"NSN",
+        "Country":"Australia",
+        "Type":"Vault",
+        "status":"Active"
+    },  {
+        "city":"Perth",
+        "state":"Western Australia",
+        "code":"Perth",
+        "Country":"Australia",
+        "Type":"Vault",
+        "status":"Active"
+    },  
+    {
+        "city":"Sydney",
+        "state":"New South Wales",
+        "code":"NSW",
+        "Country":"Australia",
+        "Type":"Vault",
+        "status":"Active"
+    },
+      {
+        "city":"Vault Storage",
+        "state":"Vault Storage",
+        "code":"Storage",
+        "Country":"Australia",
+        "Type":"Vault",
+        "status":"Active"
+    }
+]

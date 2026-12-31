@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "bankName": "Hindustan Bank",
+    "accountNumber": "01234567890",
+    "bsbNumber": "557",
+    "currency": "AUD",
+    "location": "Ahmedabad"
+  },
+  {
+    "id": 2,
+    "bankName": "ANZ Bank",
+    "accountNumber": "98789799999999",
+    "bsbNumber": "222",
+    "currency": "EUR",
+    "location": "Town Hall"
+  },
+  {
+    "id": 3,
+    "bankName": "City Bank",
+    "accountNumber": "87878073383883",
+    "bsbNumber": "555",
+    "currency": "AUD",
+    "location": "Melbourne"
+  },
+  {
+    "id": 4,
+    "bankName": "NAB",
+    "accountNumber": "4566548949494894",
+    "bsbNumber": "7878",
+    "currency": "AUD",
+    "location": "Sydney"
+  },
+  {
+    "id": 5,
+    "bankName": "Westpac",
+    "accountNumber": "09876598989898",
+    "bsbNumber": "6363",
+    "currency": "AUD",
+    "location": "Auburn"
+  },
+  {
+    "id": 6,
+    "bankName": "Commonwealth Bank",
+    "accountNumber": "112233445566",
+    "bsbNumber": "062000",
+    "currency": "AUD",
+    "location": "Brisbane"
+  },
+  {
+    "id": 7,
+    "bankName": "Barclays",
+    "accountNumber": "223344556677",
+    "bsbNumber": "203253",
+    "currency": "GBP",
+    "location": "London"
+  },
+  {
+    "id": 8,
+    "bankName": "Chase Bank",
+    "accountNumber": "334455667788",
+    "bsbNumber": "021000021",
+    "currency": "USD",
+    "location": "New York"
+  },
+  {
+    "id": 9,
+    "bankName": "Deutsche Bank",
+    "accountNumber": "445566778899",
+    "bsbNumber": "10070000",
+    "currency": "EUR",
+    "location": "Berlin"
+  },
+  {
+    "id": 10,
+    "bankName": "Mizuho Bank",
+    "accountNumber": "556677889900",
+    "bsbNumber": "0001",
+    "currency": "JPY",
+    "location": "Tokyo"
+  }
+]

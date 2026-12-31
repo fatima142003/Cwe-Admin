@@ -1,21 +1,16 @@
 .wholesale-orders {
-  width: min(100%, 1440px);
+  width: min(100%, 1500px);
   margin: 0 auto;
   padding: 28px;
-  color: #202a36;
+  color: var(--cwe-ink);
 }
 
 .wholesale-orders > h1 {
   margin: 0 0 20px;
+  color: var(--cwe-ink);
   font-size: 24px;
-  font-weight: 650;
-}
-
-.wholesale-orders .page-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .wholesale-orders button,
@@ -24,39 +19,73 @@
   font: inherit;
 }
 
+.wholesale-orders .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
 .wholesale-orders .page-header button,
 .wholesale-orders .clear-btn,
-.wholesale-orders .refresh-btn,
-.wholesale-orders > button {
+.wholesale-orders .refresh-btn {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 39px;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 0 14px;
-  border: 1px solid #d7dee7;
+  border: 1px solid var(--cwe-border);
   border-radius: 7px;
- border-color:  #80194e;
-  background:  #a74f7c;
-  color: #fff;
+  background: #fff;
+  color: #39475a;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .wholesale-orders .page-header button:hover,
 .wholesale-orders .clear-btn:hover,
-.wholesale-orders .refresh-btn:hover,
-.wholesale-orders > button:not(:disabled):hover {
- border-color:  #80194e;
-  background:  #a74f7c;
+.wholesale-orders .refresh-btn:hover {
+  border-color: #c9a0b4;
+  background: var(--cwe-primary-soft);
+  color: var(--cwe-primary);
 }
 
-.wholesale-orders .page-header .Create\ Orders,
-.wholesale-orders .page-header button:last-child {
-   border-color:  #80194e;
-  background:  #a74f7c;
+.wholesale-orders .page-header .wholesale-create-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--cwe-primary);
+  border-radius: 7px;
+  background: var(--cwe-primary);
   color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
   text-decoration: none;
+  box-shadow: 0 2px 5px rgb(146 27 85 / 16%);
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.wholesale-orders .page-header .wholesale-create-button:hover {
+  border-color: var(--cwe-primary-hover);
+  background: var(--cwe-primary-hover);
+  box-shadow: 0 3px 8px rgb(146 27 85 / 22%);
+  transform: translateY(-1px);
+}
+
+.wholesale-orders .page-header .wholesale-create-button:focus-visible {
+  outline: 3px solid rgb(146 27 85 / 20%);
+  outline-offset: 2px;
+}
+
+.wholesale-orders .page-header .wholesale-create-button:active {
+  box-shadow: 0 1px 3px rgb(146 27 85 / 18%);
+  transform: translateY(0);
 }
 
 .wholesale-orders .filter-section {
@@ -65,59 +94,92 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid var(--cwe-border);
+  border-radius: 9px;
+  background: var(--cwe-surface);
 }
 
 .wholesale-orders .filter-section input,
 .wholesale-orders .filter-section select,
 .wholesale-orders .Pagination select,
 .wholesale-orders td select {
-  min-height: 38px;
+  min-width: 0;
+  min-height: 39px;
   padding: 0 11px;
-  border: 1px solid #d7dee7;
+  border: 1px solid #cbd5e1;
   border-radius: 7px;
   background: #fff;
-  color: #344256;
+  color: #39475a;
   font-size: 13px;
 }
 
 .wholesale-orders .filter-section input[type="text"] {
-  min-width: 210px;
+  flex: 1 1 200px;
+}
+
+.wholesale-orders .filter-section select {
+  flex: 1 1 145px;
 }
 
 .wholesale-orders .filter-section .date-input {
-  min-width: 155px;
+  flex: 1 1 145px;
+}
+
+.wholesale-orders .filter-section .clear-btn,
+.wholesale-orders .filter-section .refresh-btn {
+  flex: 0 0 auto;
+}
+
+.wholesale-orders .filter-section input:focus,
+.wholesale-orders .filter-section select:focus,
+.wholesale-orders .Order-Table td select:focus,
+.wholesale-orders .Pagination select:focus {
+  border-color: var(--cwe-primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(146 27 85 / 11%);
 }
 
 .wholesale-orders .Tab.Selection {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   overflow-x: auto;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #e2e7ed;
+  margin-bottom: 0;
+  padding: 0 8px;
+  border: 1px solid var(--cwe-border);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: #f8fafc;
+  scrollbar-width: thin;
 }
 
 .wholesale-orders .tab {
   flex: 0 0 auto;
-  padding: 11px 14px;
+  min-height: 43px;
+  padding: 0 13px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #687589;
+  color: var(--cwe-muted);
   font-size: 13px;
   cursor: pointer;
 }
 
+.wholesale-orders .tab:hover {
+  color: var(--cwe-primary);
+}
+
 .wholesale-orders .tab.active-tab {
-  border-bottom-color: #1769aa;
-  color: #1769aa;
-  font-weight: 650;
+  border-bottom-color: var(--cwe-primary);
+  color: var(--cwe-primary);
+  font-weight: 700;
 }
 
 .wholesale-orders .Order-Table {
   overflow: hidden;
-  border: 1px solid #e0e5ec;
-  border-radius: 9px;
-  background: #fff;
+  border: 1px solid var(--cwe-border);
+  border-radius: 0 0 9px 9px;
+  background: var(--cwe-surface);
 }
 
 .wholesale-orders .Table.Scroll {
@@ -126,31 +188,43 @@
 
 .wholesale-orders .Order-Table table {
   width: 100%;
+  min-width: 1120px;
   border-collapse: collapse;
   text-align: left;
   white-space: nowrap;
 }
 
 .wholesale-orders .Order-Table th {
-  padding: 13px 12px;
-  background: #f5f7fa;
-  color: #59677a;
+  padding: 12px 13px;
+  background: var(--cwe-table-head);
+  color: #526176;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 
 .wholesale-orders .Order-Table th svg {
   margin-left: 4px;
+  color: #8995a5;
   vertical-align: middle;
 }
 
 .wholesale-orders .Order-Table td {
-  padding: 12px;
-  border-top: 1px solid #edf0f4;
-  color: #344256;
+  padding: 11px 13px;
+  border-top: 1px solid var(--cwe-table-line);
+  color: #39475a;
   font-size: 12px;
+}
+
+.wholesale-orders .Order-Table tbody tr:hover {
+  background: #fafbfd;
+}
+
+.wholesale-orders .Order-Table td[colspan] {
+  padding: 34px 16px;
+  color: var(--cwe-muted);
+  text-align: center;
 }
 
 .wholesale-orders .Order-Table td select {
@@ -158,41 +232,88 @@
   padding: 0 8px;
 }
 
+.wholesale-orders .Order-Table td:nth-child(2) {
+  color: var(--cwe-primary);
+  font-weight: 650;
+}
+
 .wholesale-orders .Pagination {
   display: flex;
   justify-content: flex-end;
-  padding: 12px;
-  border-top: 1px solid #edf0f4;
+  padding: 11px 13px;
+  border-top: 1px solid var(--cwe-table-line);
+  background: #fafbfd;
+}
+
+.wholesale-orders > button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 0 12px;
+  border: 1px solid var(--cwe-border);
+  border-radius: 7px;
+  background: #fff;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wholesale-orders > button:not(:disabled):hover {
+  border-color: #c9a0b4;
+  background: var(--cwe-primary-soft);
+  color: var(--cwe-primary);
 }
 
 .wholesale-orders > button:disabled {
-  color: #a2acb9;
+  color: #98a2b1;
   cursor: not-allowed;
 }
 
 .wholesale-orders > span {
-  display: inline-block;
-  margin: 14px 10px;
-  color: #687589;
-  font-size: 13px;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  margin: 14px 10px 0;
+  color: var(--cwe-muted);
+  font-size: 12px;
+}
+
+.wholesale-orders > button,
+.wholesale-orders > span {
+  vertical-align: middle;
 }
 
 @media (max-width: 720px) {
   .wholesale-orders {
-    padding: 18px 14px;
+    padding: 20px 14px;
   }
 
   .wholesale-orders > h1 {
     font-size: 21px;
   }
 
-  .wholesale-orders .filter-section input[type="text"] {
-    width: 100%;
-    min-width: 0;
+  .wholesale-orders .filter-section {
+    align-items: stretch;
   }
 
+  .wholesale-orders .filter-section input[type="text"],
   .wholesale-orders .filter-section select,
   .wholesale-orders .filter-section .date-input {
-    flex: 1 1 145px;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .wholesale-orders .filter-section .clear-btn,
+  .wholesale-orders .filter-section .refresh-btn {
+    flex: 1 1 calc(50% - 5px);
+  }
+
+  .wholesale-orders > span {
+    margin-right: 6px;
+    margin-left: 6px;
+    font-size: 11px;
   }
 }

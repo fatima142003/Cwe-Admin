@@ -2,16 +2,40 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: light;
+  --cwe-primary: #80194e;
+  --cwe-primary-hover: #64133d;
+  --cwe-primary-soft: #f8edf2;
+  --cwe-ink: #202b3a;
+  --cwe-muted: #687589;
+  --cwe-border: #dce3eb;
+  --cwe-surface: #fff;
+  --cwe-canvas: #f3f5f8;
+  --cwe-table-head: #f1f5f8;
+  --cwe-table-line: #e7edf2;
+  --cwe-shadow: 0 3px 12px rgb(31 41 55 / 5%);
+  --cwe-focus: rgb(128 25 78 / 16%);
+}
+
 html,
 body {
   min-height: 100%;
   margin: 0;
 }
 
+body {
+  background: var(--cwe-canvas);
+  color: var(--cwe-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: #f3f4f6;
+  background: var(--cwe-canvas);
 }
 
 .app-content {
@@ -20,21 +44,58 @@ body {
 }
 
 .report-page {
+  width: min(100%, 1600px);
   min-width: 0;
   flex: 1;
-  padding: 28px;
-  color: #111827;
+  margin: 0 auto;
+  padding: 30px;
+  color: var(--cwe-ink);
 }
 
 .report-page h1 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 650;
-  line-height: 1.35;
+  position: relative;
+  margin: 0 0 24px;
+  padding-bottom: 13px;
+  color: var(--cwe-ink);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.report-page > h1::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--cwe-primary);
+  content: "";
+}
+
+.report-page :is(input, select, textarea) {
+  font: inherit;
+}
+
+.report-page :is(input, select, textarea):focus-visible {
+  border-color: var(--cwe-primary);
+  outline: 3px solid var(--cwe-focus);
+  outline-offset: 1px;
+}
+
+.report-page button:focus-visible {
+  outline: 3px solid var(--cwe-focus);
+  outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
   .report-page {
-    padding: 20px 16px;
+    padding: 22px 16px;
+  }
+
+  .report-page h1 {
+    margin-bottom: 18px;
+    font-size: 21px;
   }
 }

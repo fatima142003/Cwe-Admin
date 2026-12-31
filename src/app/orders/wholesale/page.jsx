@@ -60,10 +60,9 @@ export default function WholesaleOrdersPage() {
       <div className="page-header">
         <button className="Dashboard">Dealing DashBoard</button>
         <button className="Allocation">Realised Order Allocation</button>
-        <button> <Link href="/orders/wholesale/create" className="Create Orders">
+        <Link href="/orders/wholesale/create" className="wholesale-create-button">
           Create Orders
         </Link>
-        </button>
       </div>
 
 

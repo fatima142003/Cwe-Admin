@@ -1,0 +1,180 @@
+.banks-page {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.banks-page > h1 {
+  margin-bottom: 2px;
+}
+
+.banks-page .new.Bank.card,
+.banks-page .bank.listing {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--cwe-border);
+  border-radius: 10px;
+  background: var(--cwe-surface);
+  box-shadow: var(--cwe-shadow);
+}
+
+.banks-page .new.Bank.card h3,
+.banks-page .listing.header h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.banks-page .new.Bank.card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 18px;
+}
+
+.banks-page .new.Bank.card label {
+  align-self: end;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.banks-page .new.Bank.card label span {
+  color: #dc2626;
+}
+
+.banks-page .new.Bank.card input,
+.banks-page .new.Bank.card select,
+.banks-page .listing.header input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 14px;
+}
+
+.banks-page .new.Bank.card input:focus,
+.banks-page .new.Bank.card select:focus,
+.banks-page .listing.header input:focus {
+  border-color: var(--cwe-primary);
+  outline: 3px solid var(--cwe-focus);
+}
+
+.banks-page .create.Bank {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--cwe-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.banks-page .create.Bank:hover {
+  background: var(--cwe-primary-hover);
+}
+
+.banks-page .listing.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.banks-page .listing.header input {
+  max-width: 360px;
+}
+
+.banks-page .table.Wrapper {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.banks-page .table.Wrapper table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.banks-page .table.Wrapper th,
+.banks-page .table.Wrapper td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--cwe-table-line);
+  white-space: nowrap;
+}
+
+.banks-page .table.Wrapper th {
+  background: var(--cwe-table-head);
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.banks-page .table.Wrapper td {
+  color: #374151;
+  font-size: 14px;
+}
+
+.banks-page .table.Wrapper tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.banks-page .table.Wrapper tbody tr:hover {
+  background: #fafbfd;
+}
+
+.banks-page .edit-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: var(--cwe-primary);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.banks-page .edit-btn:hover {
+  background: #dbeafe;
+}
+
+@media (max-width: 640px) {
+  .banks-page .new.Bank.card,
+  .banks-page .bank.listing {
+    padding: 16px;
+  }
+
+  .banks-page .new.Bank.card form {
+    grid-template-columns: 1fr;
+  }
+
+  .banks-page .create.Bank {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .banks-page .listing.header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .banks-page .listing.header input {
+    max-width: none;
+  }
+}

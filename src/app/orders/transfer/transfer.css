@@ -2,7 +2,7 @@
   width: min(100%, 1440px);
   margin: 0 auto;
   padding: 28px;
-  color:  #80194e;
+  color: var(--cwe-ink);
 }
 
 .report-page .Page-header {
@@ -38,13 +38,13 @@
 }
 
 .report-page .Page-header button {
-  border-color:  #80194e;
-  background:  #a74f7c;
+  border-color: var(--cwe-primary);
+  background: var(--cwe-primary);
   color: #fff;
 }
 
 .report-page .Page-header button:hover {
-  background: #a74f7c;
+  background: var(--cwe-primary-hover);
 }
 
 .report-page .Filter.Section {
@@ -80,8 +80,8 @@
 
 .report-page .clear-btn:hover,
 .report-page .pagenination button:not(:disabled):hover {
-  border-color: #1769aa;
-  color: #1769aa;
+  border-color: var(--cwe-primary);
+  color: var(--cwe-primary);
 }
 
 .report-page .Transfer-order.Table {
@@ -100,7 +100,7 @@
 
 .report-page .Transfer-order.Table th {
   padding: 13px 15px;
-  background: #f5f7fa;
+  background: var(--cwe-table-head);
   color: #566477;
   font-size: 11px;
   font-weight: 700;
@@ -110,7 +110,7 @@
 
 .report-page .Transfer-order.Table td {
   padding: 13px 15px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--cwe-table-line);
   font-size: 13px;
 }
 
@@ -131,7 +131,7 @@
   padding: 5px 8px;
   border-radius: 999px;
   background: #edf5fc;
-  color: #1769aa;
+  color: var(--cwe-primary);
   font-size: 11px;
   font-weight: 650;
 }
@@ -236,7 +236,7 @@
 
 .transfer-Tabs button.active-tab {
   background: #fff;
-  color: #1769aa;
+  color: var(--cwe-primary);
   box-shadow: 0 1px 4px rgb(28 43 61 / 12%);
   font-weight: 650;
 }
@@ -287,7 +287,7 @@
 }
 
 .route-arrow {
-  color: #1769aa;
+  color: var(--cwe-primary);
   font-size: 22px;
 }
 
@@ -318,6 +318,203 @@
   text-transform: uppercase;
 }
 
+/* Transfer order list */
+.transfer-orders {
+  width: min(100%, 1500px);
+  padding: 30px clamp(16px, 2.4vw, 36px);
+}
+
+.transfer-orders .Page-header {
+  margin-bottom: 22px;
+}
+
+.transfer-orders .Page-header h3 {
+  color: #202a36;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.transfer-orders .Page-header button {
+  min-height: 42px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.transfer-orders .Page-header button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.report-page.transfer-orders .Filter.Section.transfer-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(4, minmax(120px, 1fr)) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid #e0e5ec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.report-page.transfer-orders .Filter.Section.transfer-filters input,
+.report-page.transfer-orders .Filter.Section.transfer-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid #d5dce5;
+  border-radius: 7px;
+  background: #fff;
+  color: #263445;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.report-page.transfer-orders .Filter.Section.transfer-filters input:focus,
+.report-page.transfer-orders .Filter.Section.transfer-filters select:focus,
+.transfer-orders .pagenination select:focus,
+.transfer-orders .status-select:focus {
+  border-color: #921b55;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(146 27 85 / 12%);
+}
+
+.report-page.transfer-orders .Filter.Section.transfer-filters .clear-btn {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.transfer-orders .Transfer-order.Table {
+  border-color: #dfe5ec;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(28 43 61 / 3%);
+}
+
+.transfer-orders .Transfer-order.Table table {
+  min-width: 820px;
+}
+
+.transfer-orders .Transfer-order.Table th {
+  padding: 14px 15px;
+  background: #f6f8fb;
+  color: #59677a;
+  font-size: 11px;
+  letter-spacing: 0.045em;
+}
+
+.transfer-orders .Transfer-order.Table td {
+  padding: 14px 15px;
+  color: #39475a;
+  line-height: 1.45;
+}
+
+.transfer-orders .Transfer-order.Table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.transfer-orders .Transfer-order.Table tbody tr:hover {
+  background: #fbfcfe;
+}
+
+.transfer-orders .Transfer-order.Table td:nth-child(3) {
+  color: #263445;
+  font-weight: 650;
+}
+
+.transfer-orders .action-cell button {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 17px;
+  line-height: 1;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.transfer-orders .action-cell button:hover {
+  border-color: #d8b5c5;
+  background: #fbf4f7;
+  color: #921b55;
+}
+
+.transfer-orders .type-badge,
+.transfer-orders .completed-badge {
+  padding: 6px 9px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.transfer-orders .status-select {
+  min-height: 34px;
+  border-radius: 7px;
+}
+
+.transfer-orders .pagenination {
+  justify-content: flex-end;
+  margin: 16px 0 0;
+}
+
+.transfer-orders .pagenination select {
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #d5dce5;
+  border-radius: 7px;
+  background: #fff;
+  color: #39475a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.transfer-orders .pagenination button {
+  min-height: 36px;
+  border-radius: 7px;
+  font-weight: 550;
+}
+
+@media (max-width: 980px) {
+  .report-page.transfer-orders .Filter.Section.transfer-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .report-page.transfer-orders .Filter.Section.transfer-filters > input[type="text"] {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .transfer-orders {
+    padding: 20px 14px;
+  }
+
+  .transfer-orders .Page-header {
+    align-items: flex-start;
+  }
+
+  .transfer-orders .Page-header h3 {
+    font-size: 21px;
+  }
+
+  .report-page.transfer-orders .Filter.Section.transfer-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .report-page.transfer-orders .Filter.Section.transfer-filters > input[type="text"] {
+    grid-column: 1 / -1;
+  }
+
+  .report-page.transfer-orders .Filter.Section.transfer-filters .clear-btn {
+    grid-column: 1 / -1;
+  }
+
+  .transfer-orders .pagenination {
+    flex-wrap: wrap;
+  }
+}
+
 .Currency.List input,
 .Currency.List select {
   min-height: 36px;
@@ -332,9 +529,9 @@
 .Add.Currency-btn {
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid #1769aa;
+  border: 1px solid var(--cwe-primary);
   border-radius: 6px;
-  background: #1769aa;
+  background: var(--cwe-primary);
   color: #fff;
   font: inherit;
   cursor: pointer;
@@ -694,5 +891,84 @@
 
   .Route-Box select {
     grid-column: 1 / -1;
+  }
+}
+
+/* Transfer list refinements */
+.transfer-orders .Page-header button:focus-visible,
+.transfer-orders .clear-btn:focus-visible,
+.transfer-orders .action-cell button:focus-visible,
+.transfer-orders .pagenination button:focus-visible {
+  outline: 3px solid rgb(146 27 85 / 18%);
+  outline-offset: 2px;
+}
+
+.transfer-orders .Page-header button {
+  box-shadow: 0 2px 5px rgb(146 27 85 / 16%);
+}
+
+.transfer-orders .transfer-filters input::placeholder {
+  color: #8994a4;
+}
+
+.transfer-orders .Transfer-order.Table th:first-child,
+.transfer-orders .Transfer-order.Table td:first-child {
+  width: 62px;
+  text-align: center;
+}
+
+.transfer-orders .Transfer-order.Table td:nth-child(2) {
+  color: #657187;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-orders .Transfer-order.Table td:nth-child(3) {
+  color: #861b50;
+  font-weight: 700;
+}
+
+.transfer-orders .Transfer-order.Table td:nth-child(7) {
+  min-width: 160px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+.transfer-orders .status-select {
+  max-width: 130px;
+  padding: 0 25px 0 9px;
+  color: #8a5810;
+  background-color: #fff9ec;
+}
+
+.transfer-orders .completed-badge {
+  border: 1px solid #bfe5cd;
+  background: #eaf8f0;
+  color: #237b49;
+}
+
+.transfer-orders .pagenination > span {
+  color: #687589;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+  .transfer-orders .Page-header {
+    align-items: center;
+  }
+
+  .transfer-orders .Page-header button {
+    min-height: 39px;
+    padding: 0 11px;
+  }
+
+  .transfer-orders .Transfer-order.Table td:nth-child(7) {
+    min-width: 130px;
+    max-width: 180px;
+  }
+
+  .transfer-orders .pagenination {
+    justify-content: center;
   }
 }
